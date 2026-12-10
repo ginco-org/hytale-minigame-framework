@@ -319,7 +319,7 @@ object MinigameTestHarness {
      * change to the server or to hytest.
      */
     fun keepClientReady(t: HytaleTestHelper, player: SimulatedPlayer) {
-        val task = com.hypixel.hytale.server.core.HytaleServer.SCHEDULED_EXECUTOR
+        val task = com.hypixel.hytale.server.core.HytaleServer.get().taskRegistry
             .scheduleAtFixedRate({
                 val handler = player.ref().packetHandler as? GamePacketHandler ?: return@scheduleAtFixedRate
                 // readyForChunks clears the pending future (and the field the next

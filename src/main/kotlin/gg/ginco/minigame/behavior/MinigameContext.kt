@@ -79,7 +79,7 @@ class MinigameContext internal constructor(
 
     /** Runs [body] on the world thread after [ticks] (~50ms each). */
     fun runLater(ticks: Long, body: () -> Unit) {
-        HytaleServer.SCHEDULED_EXECUTOR.schedule({
+        HytaleServer.get().taskRegistry.schedule({
             // Deactivated behavior: drop the task — it must not run with a
             // disposed context.
             if (disposed) return@schedule

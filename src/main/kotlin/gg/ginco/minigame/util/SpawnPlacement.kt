@@ -110,7 +110,7 @@ object SpawnPlacement {
         val rotation: Rotation3f = target.rotation ?: transform.rotation
         store.ensureComponent(player, PendingTeleport.getComponentType())
         store.getComponent(player, PlayerRef.getComponentType())?.let { playerRef ->
-            TeleportSystems.queueAndSendClientTeleport(playerRef, target.position, rotation, rotation, true)
+            TeleportSystems.queueAndSendClientTeleport(playerRef, target.position, rotation, rotation, true, false)
         }
         return true
     }
